@@ -3,252 +3,400 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff6f2">
-  <title>먀옹의 작품 서랍</title>
+  <meta name="theme-color" content="#f5f2ed">
+  <meta name="description" content="먀옹의 작품과 캐릭터 아카이브">
+  <title>먀옹의 작품 아카이브</title>
   <style>
     :root {
-      --ink: #493b3b;
-      --muted: #a28d8b;
-      --pink: #e99c9d;
-      --pale: #fff6f2;
-      --line: #f0ded8;
-      font-family: "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      color-scheme: light;
+      --paper: #f5f2ed;
+      --surface: #fbfaf7;
+      --ink: #242323;
+      --muted: #79736e;
+      --line: #d9d4cc;
+      --red: #c83e35;
+      --serif: "Iowan Old Style", "Noto Serif KR", "Batang", Georgia, serif;
+      --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: #f7e9e4;
+      background: var(--paper);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
+      min-width: 320px;
       margin: 0;
-      padding: 28px 14px;
-      background-color: #f7e9e4;
-      background-image: radial-gradient(#d9b8ad 1px, transparent 1px);
-      background-size: 18px 18px;
+      background:
+        linear-gradient(90deg, transparent 0 49.94%, rgba(36,35,35,.035) 50%, transparent 50.06%),
+        var(--paper);
     }
-    .phone {
-      position: relative;
-      width: min(100%, 440px);
-      min-height: calc(100vh - 56px);
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page {
+      width: min(100% - 48px, 1120px);
       margin: 0 auto;
-      padding: 25px 20px 18px;
-      overflow: hidden;
-      border: 2px solid #fff;
-      border-radius: 32px;
-      background: var(--pale);
-      box-shadow: 0 14px 38px #8b625229, inset 0 0 0 1px #f5dfd8;
     }
-    .phone::before, .phone::after {
-      position: absolute;
-      z-index: 0;
-      color: #efc9c0;
-      content: "🐾";
-      font-size: 32px;
-      opacity: .55;
-      pointer-events: none;
-    }
-    .phone::before { top: 121px; right: 14px; transform: rotate(24deg); }
-    .phone::after { top: 360px; left: 6px; transform: rotate(-22deg); }
-    .topline, .hero, .section-title, .grid, .footer { position: relative; z-index: 1; }
-    .topline { display: flex; align-items: center; justify-content: space-between; }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border: 1px solid #f0d6ce;
-      border-radius: 999px;
-      background: #fff;
-      color: #a87975;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: .1em;
-    }
-    .brand svg { width: 15px; height: 15px; fill: #df9292; }
-    .hello { color: #b7a19b; font-size: 10px; }
-    .hero {
+    .masthead {
+      min-height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 19px 0 16px;
-      padding: 18px 17px;
-      overflow: hidden;
-      border: 1px solid #f1d6cf;
-      border-radius: 23px;
-      background: linear-gradient(120deg, #ffe6e2, #fff0e8 62%, #fff9f2);
+      border-bottom: 1px solid var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
-    .hero-copy { position: relative; z-index: 1; }
-    .eyebrow { margin: 0 0 6px; color: #c88382; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
-    h1 { margin: 0; color: #594343; font-size: 25px; font-weight: 900; letter-spacing: -.08em; }
-    .subtitle { margin: 7px 0 0; color: #a48b86; font-size: 10px; }
-    .cat-face {
+    .brand { display: inline-flex; align-items: center; gap: 9px; }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      font: 15px/1 var(--serif);
+      letter-spacing: 0;
+    }
+    .masthead-note { color: var(--muted); font-weight: 500; }
+    .hero {
       position: relative;
       display: grid;
-      width: 69px;
-      height: 61px;
-      flex: none;
-      place-items: center;
-      margin-right: 2px;
-      border: 2px solid #d99191;
-      border-radius: 47% 47% 43% 43%;
-      background: #fffaf5;
-      color: #d99191;
-      font-size: 28px;
-      transform: rotate(5deg);
+      grid-template-columns: minmax(0, 1fr) 190px;
+      align-items: end;
+      gap: 30px;
+      padding: 58px 0 46px;
+      border-bottom: 1px solid var(--line);
     }
-    .cat-face::before, .cat-face::after {
-      position: absolute;
-      top: -8px;
-      width: 20px;
-      height: 20px;
-      border: 2px solid #d99191;
-      background: #fff5ef;
-      content: "";
-      transform: rotate(45deg);
-      z-index: -1;
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 15px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
     }
-    .cat-face::before { left: 4px; border-radius: 4px 12px 3px 8px; }
-    .cat-face::after { right: 4px; border-radius: 12px 4px 8px 3px; }
-    .cat-face span { margin-top: 5px; }
-    .count {
-      position: absolute;
-      right: 75px;
-      bottom: 12px;
-      color: #d48a88;
+    .eyebrow::before { width: 26px; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 740px;
+      margin: 0;
+      font: 500 clamp(36px, 5.5vw, 66px)/1.12 var(--serif);
+      letter-spacing: -.075em;
+    }
+    h1 span { color: var(--red); }
+    .intro {
+      max-width: 490px;
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+    .edition {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px 18px 15px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      box-shadow: 6px 6px 0 var(--red);
+    }
+    .edition-label {
+      color: var(--muted);
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: .08em;
+      letter-spacing: .14em;
     }
-    .section-title { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; }
-    .section-title h2 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: -.03em; }
-    .section-title span { color: #bd9b93; font-size: 9px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
-    .work {
-      min-width: 0;
-      padding: 6px;
-      border: 1px solid #f0ded8;
-      border-radius: 17px;
-      background: #fffdfa;
-      box-shadow: 0 3px 9px #936a5e0d;
-      transition: transform .18s ease, box-shadow .18s ease;
+    .edition-count {
+      margin: 4px 0 -1px;
+      font: 500 48px/.98 var(--serif);
+      letter-spacing: -.07em;
     }
-    .work:hover { transform: translateY(-2px); box-shadow: 0 7px 14px #936a5e1c; }
+    .edition-caption { color: var(--muted); font-size: 10px; }
+    .collection-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 20px 0 13px;
+    }
+    .collection-bar h2 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .collection-bar p { margin: 0; color: var(--muted); font-size: 10px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 24px;
+      padding: 6px 0 62px;
+    }
+    .work { min-width: 0; }
+    .work-head {
+      display: flex;
+      min-height: 67px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 1px 11px;
+    }
+    .work-title-wrap { min-width: 0; }
+    .number {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--red);
+      font: 600 10px/1 var(--serif);
+      letter-spacing: .1em;
+    }
+    .work h3 {
+      overflow: hidden;
+      margin: 0;
+      font: 600 20px/1.25 var(--serif);
+      letter-spacing: -.055em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .work-actions { display: flex; flex: none; align-items: center; gap: 11px; }
+    .expand, .open {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      cursor: pointer;
+      transition: color .16s ease;
+    }
+    .expand { padding: 0 2px; }
+    .open {
+      width: 30px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .expand:hover, .open:hover { color: var(--red); }
     .preview {
       position: relative;
       display: block;
-      height: 128px;
+      height: clamp(260px, 28vw, 340px);
       overflow: hidden;
-      border: 1px solid #f1ded8;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #fff0ec, #f7e2dc 55%, #f9efe5);
+      border: 1px solid var(--ink);
+      background: #e9e5de;
+      box-shadow: 6px 6px 0 var(--red);
+      isolation: isolate;
     }
     .preview::after {
       position: absolute;
-      right: 8px;
-      bottom: 5px;
-      color: #d78f8f;
-      content: "🐾";
-      font-size: 16px;
-      filter: drop-shadow(0 1px 2px #fff);
+      z-index: 2;
+      right: 10px;
+      bottom: 10px;
+      padding: 7px 9px;
+      background: var(--surface);
+      color: var(--ink);
+      content: "페이지 열기 ↗";
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .04em;
       pointer-events: none;
     }
-    .preview iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; pointer-events: none; }
     .preview-label {
       position: absolute;
-      z-index: 1;
-      top: 6px;
-      left: 6px;
-      padding: 4px 6px;
-      border: 1px solid #fff;
-      border-radius: 999px;
-      background: #fffaf0e8;
-      color: #a77b74;
-      font-size: 7px;
+      z-index: 2;
+      top: 10px;
+      left: 10px;
+      padding: 6px 8px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 8px;
       font-weight: 800;
-      letter-spacing: .07em;
+      letter-spacing: .12em;
+      pointer-events: none;
     }
-    .work-info { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 7px 3px 2px; }
-    .number { flex: none; color: #d38e89; font-family: Georgia, serif; font-size: 9px; font-style: italic; }
-    .title { overflow: hidden; color: #594343; font-size: 11px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
-    .open { flex: none; color: #c58a82; font-size: 12px; text-decoration: none; }
-    .title:hover, .open:hover { color: #df777c; }
-    .footer { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 18px; padding-top: 12px; border-top: 1px dashed #e8cfc7; color: #b69c95; font-size: 9px; }
-    .footer svg { width: 13px; height: 13px; fill: #e4a1a0; }
-    @media (max-width: 480px) {
-      body { padding: 0; background: var(--pale); }
-      .phone { width: 100%; min-height: 100vh; padding: 23px 17px 18px; border: 0; border-radius: 0; box-shadow: none; }
-      .preview { height: clamp(112px, 34vw, 145px); }
+    .preview iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--surface);
+      pointer-events: none;
     }
-    @media (max-width: 350px) { .phone { padding-right: 12px; padding-left: 12px; } .preview { height: 105px; } }
-    @media (prefers-reduced-motion: reduce) { .work { transition: none; } }
+    .work.is-expanded .preview { height: min(68vh, 720px); min-height: 440px; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 17px 0 26px;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+    .footer-mark { color: var(--red); font: 16px var(--serif); }
+    @media (min-width: 1400px) {
+      .page { width: min(100% - 72px, 1180px); }
+      .grid { gap: 34px 28px; }
+    }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 32px, 520px); }
+      .masthead { min-height: 54px; font-size: 9px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 100px; gap: 16px; padding: 42px 0 32px; }
+      h1 { font-size: clamp(34px, 9vw, 48px); }
+      .intro { margin-top: 13px; font-size: 12px; }
+      .edition { padding: 12px 11px; box-shadow: 4px 4px 0 var(--red); }
+      .edition-count { font-size: 38px; }
+      .edition-label { font-size: 8px; }
+      .edition-caption { font-size: 9px; }
+      .grid { grid-template-columns: 1fr; gap: 25px; padding-bottom: 44px; }
+      .work-head { min-height: 62px; }
+      .work h3 { font-size: 19px; }
+      .preview { height: min(74vw, 340px); min-height: 260px; box-shadow: 5px 5px 0 var(--red); }
+      .work.is-expanded .preview { height: 68vh; min-height: 420px; }
+    }
+    @media (max-width: 390px) {
+      .page { width: min(100% - 26px, 520px); }
+      .masthead-note { font-size: 8px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 84px; }
+      .edition { padding: 10px 8px; }
+      .edition-count { font-size: 34px; }
+      .expand { font-size: 9px; }
+      .work-actions { gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="phone">
-    <div class="topline">
-      <div class="brand">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="11" ry="9"/><ellipse cx="11" cy="18" rx="4" ry="6" transform="rotate(-25 11 18)"/><ellipse cx="21" cy="13" rx="4" ry="6"/><ellipse cx="31" cy="14" rx="4" ry="6" transform="rotate(12 31 14)"/><ellipse cx="39" cy="20" rx="4" ry="6" transform="rotate(28 39 20)"/></svg>
-        CAT'S LITTLE INDEX
-      </div>
-      <span class="hello">야옹, 골라봐! ♡</span>
-    </div>
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">먀옹의 작은 세계들</p>
-        <h1>작품 서랍장</h1>
-        <p class="subtitle">마음에 드는 서랍을 톡 눌러 열어봐!</p>
-      </div>
-      <div class="cat-face" aria-hidden="true"><span>｡•ﻌ•｡</span></div>
-      <span class="count">13개의 이야기</span>
+  <main class="page">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="먀옹의 작품 아카이브 홈">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span>MYAONG ARCHIVE</span>
+      </a>
+      <span class="masthead-note">CHARACTERS · WORLDS · STORIES</span>
     </header>
-    <div class="section-title"><h2>어느 이야기부터 볼까?</h2><span>발자국 따라 총총 ♡</span></div>
-    <section class="grid" aria-label="작품별 미리보기">
-      <article class="work"><a class="preview" href="https://myaong-mood.github.io/Anomalies-book/" aria-label="괴이도감 열기"><span class="preview-label">01 · 살짝 엿보기</span><iframe src="https://myaong-mood.github.io/Anomalies-book/" loading="lazy" title="괴이도감 미리보기"></iframe></a><div class="work-info"><span class="number">01</span><a class="title" href="https://myaong-mood.github.io/Anomalies-book/">괴이도감</a><a class="open" href="https://myaong-mood.github.io/Anomalies-book/" aria-label="괴이도감 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="흑월시황청.html" aria-label="흑월시황청 열기"><span class="preview-label">02 · 살짝 엿보기</span><iframe src="흑월시황청.html" loading="lazy" title="흑월시황청 미리보기"></iframe></a><div class="work-info"><span class="number">02</span><a class="title" href="흑월시황청.html">흑월시황청</a><a class="open" href="흑월시황청.html" aria-label="흑월시황청 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="강태산.html" aria-label="강태산 열기"><span class="preview-label">03 · 살짝 엿보기</span><iframe src="강태산.html" loading="lazy" title="강태산 미리보기"></iframe></a><div class="work-info"><span class="number">03</span><a class="title" href="강태산.html">강태산</a><a class="open" href="강태산.html" aria-label="강태산 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="엑시엄.html" aria-label="엑시엄 열기"><span class="preview-label">04 · 살짝 엿보기</span><iframe src="엑시엄.html" loading="lazy" title="엑시엄 미리보기"></iframe></a><div class="work-info"><span class="number">04</span><a class="title" href="엑시엄.html">엑시엄</a><a class="open" href="엑시엄.html" aria-label="엑시엄 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="키스.html" aria-label="키스 열기"><span class="preview-label">05 · 살짝 엿보기</span><iframe src="키스.html" loading="lazy" title="키스 미리보기"></iframe></a><div class="work-info"><span class="number">05</span><a class="title" href="키스.html">키스</a><a class="open" href="키스.html" aria-label="키스 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="센티넬가이드.html" aria-label="센티넬가이드 열기"><span class="preview-label">06 · 살짝 엿보기</span><iframe src="센티넬가이드.html" loading="lazy" title="센티넬가이드 미리보기"></iframe></a><div class="work-info"><span class="number">06</span><a class="title" href="센티넬가이드.html">센티넬가이드</a><a class="open" href="센티넬가이드.html" aria-label="센티넬가이드 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="대리모%20구합니다.html" aria-label="대리모 구합니다 열기"><span class="preview-label">07 · 살짝 엿보기</span><iframe src="대리모%20구합니다.html" loading="lazy" title="대리모 구합니다 미리보기"></iframe></a><div class="work-info"><span class="number">07</span><a class="title" href="대리모%20구합니다.html">대리모 구합니다</a><a class="open" href="대리모%20구합니다.html" aria-label="대리모 구합니다 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="단테%20살바토레.html" aria-label="단테 살바토레 열기"><span class="preview-label">08 · 살짝 엿보기</span><iframe src="단테%20살바토레.html" loading="lazy" title="단테 살바토레 미리보기"></iframe></a><div class="work-info"><span class="number">08</span><a class="title" href="단테%20살바토레.html">단테 살바토레</a><a class="open" href="단테%20살바토레.html" aria-label="단테 살바토레 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="무온.html" aria-label="무온 열기"><span class="preview-label">09 · 살짝 엿보기</span><iframe src="무온.html" loading="lazy" title="무온 미리보기"></iframe></a><div class="work-info"><span class="number">09</span><a class="title" href="무온.html">무온</a><a class="open" href="무온.html" aria-label="무온 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="천우혁.html" aria-label="천우혁 열기"><span class="preview-label">10 · 살짝 엿보기</span><iframe src="천우혁.html" loading="lazy" title="천우혁 미리보기"></iframe></a><div class="work-info"><span class="number">10</span><a class="title" href="천우혁.html">천우혁</a><a class="open" href="천우혁.html" aria-label="천우혁 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="권태식.html" aria-label="권태식 열기"><span class="preview-label">11 · 살짝 엿보기</span><iframe src="권태식.html" loading="lazy" title="권태식 미리보기"></iframe></a><div class="work-info"><span class="number">11</span><a class="title" href="권태식.html">권태식</a><a class="open" href="권태식.html" aria-label="권태식 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="알렉스%20쇼어.html" aria-label="알렉스 쇼어 열기"><span class="preview-label">12 · 살짝 엿보기</span><iframe src="알렉스%20쇼어.html" loading="lazy" title="알렉스 쇼어 미리보기"></iframe></a><div class="work-info"><span class="number">12</span><a class="title" href="알렉스%20쇼어.html">알렉스 쇼어</a><a class="open" href="알렉스%20쇼어.html" aria-label="알렉스 쇼어 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="차강혁.html" aria-label="차강혁 열기"><span class="preview-label">13 · 살짝 엿보기</span><iframe src="차강혁.html" loading="lazy" title="차강혁 미리보기"></iframe></a><div class="work-info"><span class="number">13</span><a class="title" href="차강혁.html">차강혁</a><a class="open" href="차강혁.html" aria-label="차강혁 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="더베일.html" aria-label="더베일 열기"><span class="preview-label">14 · 살짝 엿보기</span><iframe src="더베일.html" loading="lazy" title="더베일 미리보기"></iframe></a><div class="work-info"><span class="number">14</span><a class="title" href="더베일.html">더베일</a><a class="open" href="더베일.html" aria-label="더베일 열기">↗</a></div></article>
-      <article class="work"><a class="preview" href="차태오.html" aria-label="차태오 열기"><span class="preview-label">15 · 살짝 엿보기</span><iframe src="차태오.html" loading="lazy" title="차태오 미리보기"></iframe></a><div class="work-info"><span class="number">15</span><a class="title" href="차태오.html">차태오</a><a class="open" href="차태오.html" aria-label="차태오 열기">↗</a></div></article>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A PERSONAL COLLECTION · 2026</p>
+        <h1 id="page-title">이야기가<br>머무는 <span>곳.</span></h1>
+        <p class="intro">캐릭터와 세계관, 직접 만든 페이지를 모았습니다.<br>마음에 드는 작품을 눌러 조금 더 가까이 들여다보세요.</p>
+      </div>
+      <aside class="edition" aria-label="작품 15개">
+        <span class="edition-label">THE COLLECTION</span>
+        <strong class="edition-count">15</strong>
+        <span class="edition-caption">작품과 세계관</span>
+      </aside>
     </section>
+
+    <div class="collection-bar">
+      <h2>작품 둘러보기</h2>
+      <p>미리보기에서 바로 페이지를 열 수 있어요.</p>
+    </div>
+
+    <section class="grid" aria-label="작품 목록">
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">01 / FEATURED</span><h3><a href="https://myaong-mood.github.io/Anomalies-book/">괴이도감</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="https://myaong-mood.github.io/Anomalies-book/" aria-label="괴이도감 열기">↗</a></div></div>
+        <a class="preview" href="https://myaong-mood.github.io/Anomalies-book/" aria-label="괴이도감 페이지 열기"><span class="preview-label">LIVE PREVIEW · 01</span><iframe src="https://myaong-mood.github.io/Anomalies-book/" loading="lazy" scrolling="no" title="괴이도감 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">02</span><h3><a href="흑월시황청.html">흑월시황청</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="흑월시황청.html" aria-label="흑월시황청 열기">↗</a></div></div>
+        <a class="preview" href="흑월시황청.html" aria-label="흑월시황청 페이지 열기"><span class="preview-label">LIVE PREVIEW · 02</span><iframe src="흑월시황청.html" loading="lazy" scrolling="no" title="흑월시황청 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">03</span><h3><a href="강태산.html">강태산</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="강태산.html" aria-label="강태산 열기">↗</a></div></div>
+        <a class="preview" href="강태산.html" aria-label="강태산 페이지 열기"><span class="preview-label">LIVE PREVIEW · 03</span><iframe src="강태산.html" loading="lazy" scrolling="no" title="강태산 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">04</span><h3><a href="엑시엄.html">엑시엄</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="엑시엄.html" aria-label="엑시엄 열기">↗</a></div></div>
+        <a class="preview" href="엑시엄.html" aria-label="엑시엄 페이지 열기"><span class="preview-label">LIVE PREVIEW · 04</span><iframe src="엑시엄.html" loading="lazy" scrolling="no" title="엑시엄 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">05</span><h3><a href="키스.html">키스</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="키스.html" aria-label="키스 열기">↗</a></div></div>
+        <a class="preview" href="키스.html" aria-label="키스 페이지 열기"><span class="preview-label">LIVE PREVIEW · 05</span><iframe src="키스.html" loading="lazy" scrolling="no" title="키스 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">06</span><h3><a href="센티넬가이드.html">센티넬가이드</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="센티넬가이드.html" aria-label="센티넬가이드 열기">↗</a></div></div>
+        <a class="preview" href="센티넬가이드.html" aria-label="센티넬가이드 페이지 열기"><span class="preview-label">LIVE PREVIEW · 06</span><iframe src="센티넬가이드.html" loading="lazy" scrolling="no" title="센티넬가이드 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">07</span><h3><a href="대리모%20구합니다.html">대리모 구합니다</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="대리모%20구합니다.html" aria-label="대리모 구합니다 열기">↗</a></div></div>
+        <a class="preview" href="대리모%20구합니다.html" aria-label="대리모 구합니다 페이지 열기"><span class="preview-label">LIVE PREVIEW · 07</span><iframe src="대리모%20구합니다.html" loading="lazy" scrolling="no" title="대리모 구합니다 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">08</span><h3><a href="단테%20살바토레.html">단테 살바토레</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="단테%20살바토레.html" aria-label="단테 살바토레 열기">↗</a></div></div>
+        <a class="preview" href="단테%20살바토레.html" aria-label="단테 살바토레 페이지 열기"><span class="preview-label">LIVE PREVIEW · 08</span><iframe src="단테%20살바토레.html" loading="lazy" scrolling="no" title="단테 살바토레 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">09</span><h3><a href="무온.html">무온</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="무온.html" aria-label="무온 열기">↗</a></div></div>
+        <a class="preview" href="무온.html" aria-label="무온 페이지 열기"><span class="preview-label">LIVE PREVIEW · 09</span><iframe src="무온.html" loading="lazy" scrolling="no" title="무온 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">10</span><h3><a href="천우혁.html">천우혁</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="천우혁.html" aria-label="천우혁 열기">↗</a></div></div>
+        <a class="preview" href="천우혁.html" aria-label="천우혁 페이지 열기"><span class="preview-label">LIVE PREVIEW · 10</span><iframe src="천우혁.html" loading="lazy" scrolling="no" title="천우혁 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">11</span><h3><a href="권태식.html">권태식</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="권태식.html" aria-label="권태식 열기">↗</a></div></div>
+        <a class="preview" href="권태식.html" aria-label="권태식 페이지 열기"><span class="preview-label">LIVE PREVIEW · 11</span><iframe src="권태식.html" loading="lazy" scrolling="no" title="권태식 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">12</span><h3><a href="알렉스%20쇼어.html">알렉스 쇼어</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="알렉스%20쇼어.html" aria-label="알렉스 쇼어 열기">↗</a></div></div>
+        <a class="preview" href="알렉스%20쇼어.html" aria-label="알렉스 쇼어 페이지 열기"><span class="preview-label">LIVE PREVIEW · 12</span><iframe src="알렉스%20쇼어.html" loading="lazy" scrolling="no" title="알렉스 쇼어 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">13</span><h3><a href="차강혁.html">차강혁</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="차강혁.html" aria-label="차강혁 열기">↗</a></div></div>
+        <a class="preview" href="차강혁.html" aria-label="차강혁 페이지 열기"><span class="preview-label">LIVE PREVIEW · 13</span><iframe src="차강혁.html" loading="lazy" scrolling="no" title="차강혁 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">14</span><h3><a href="더베일.html">더베일</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="더베일.html" aria-label="더베일 열기">↗</a></div></div>
+        <a class="preview" href="더베일.html" aria-label="더베일 페이지 열기"><span class="preview-label">LIVE PREVIEW · 14</span><iframe src="더베일.html" loading="lazy" scrolling="no" title="더베일 미리보기"></iframe></a>
+      </article>
+      <article class="work">
+        <div class="work-head"><div class="work-title-wrap"><span class="number">15</span><h3><a href="차태오.html">차태오</a></h3></div><div class="work-actions"><button class="expand" type="button" aria-expanded="false">크게 보기 ＋</button><a class="open" href="차태오.html" aria-label="차태오 열기">↗</a></div></div>
+        <a class="preview" href="차태오.html" aria-label="차태오 페이지 열기"><span class="preview-label">LIVE PREVIEW · 15</span><iframe src="차태오.html" loading="lazy" scrolling="no" title="차태오 미리보기"></iframe></a>
+      </article>
+    </section>
+
     <footer class="footer">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="11" ry="9"/><ellipse cx="11" cy="18" rx="4" ry="6" transform="rotate(-25 11 18)"/><ellipse cx="21" cy="13" rx="4" ry="6"/><ellipse cx="31" cy="14" rx="4" ry="6" transform="rotate(12 31 14)"/><ellipse cx="39" cy="20" rx="4" ry="6" transform="rotate(28 39 20)"/></svg>
-      <span>고양이 발자국을 따라왔어요</span>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="11" ry="9"/><ellipse cx="11" cy="18" rx="4" ry="6" transform="rotate(-25 11 18)"/><ellipse cx="21" cy="13" rx="4" ry="6"/><ellipse cx="31" cy="14" rx="4" ry="6" transform="rotate(12 31 14)"/><ellipse cx="39" cy="20" rx="4" ry="6" transform="rotate(28 39 20)"/></svg>
+      <span>AN ARCHIVE OF MY OWN</span>
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <span>© MYAONG · 2026</span>
     </footer>
   </main>
+
   <script>
+    document.querySelectorAll(".expand").forEach((button) => {
+      button.addEventListener("click", () => {
+        const work = button.closest(".work");
+        const expanded = work.classList.toggle("is-expanded");
+        button.setAttribute("aria-expanded", String(expanded));
+        button.textContent = expanded ? "접기 −" : "크게 보기 ＋";
+      });
+    });
+
     function hidePreviewScrollbar(frame) {
       try {
         const doc = frame.contentDocument;
-        if (!doc || !doc.documentElement) return;
-
-        let style = doc.getElementById("index-preview-style");
-        if (!style) {
-          style = doc.createElement("style");
-          style.id = "index-preview-style";
-          style.textContent = `
-            html, body, * { scrollbar-width: none !important; }
-            html::-webkit-scrollbar, body::-webkit-scrollbar,
-            *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
-          `;
-          (doc.head || doc.documentElement).appendChild(style);
-        }
+        if (!doc || doc.getElementById("archive-preview-scrollbar-style")) return;
+        const style = doc.createElement("style");
+        style.id = "archive-preview-scrollbar-style";
+        style.textContent = "html,body,*{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}";
+        (doc.head || doc.documentElement).appendChild(style);
       } catch (error) {
-        // 외부 출처 페이지는 브라우저 보안 정책상 내부 프리뷰 조정이 제한됩니다.
+        /* Cross-origin previews keep their own page styles. */
       }
     }
 
     document.querySelectorAll(".preview iframe").forEach((frame) => {
       frame.addEventListener("load", () => hidePreviewScrollbar(frame));
-      if (frame.contentDocument?.readyState === "complete") hidePreviewScrollbar(frame);
     });
   </script>
 </body>
